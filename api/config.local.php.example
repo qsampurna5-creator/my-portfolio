@@ -1,0 +1,9 @@
+<?php
+// Salin file ini menjadi api/config.local.php di hosting (mis. InfinityFree).
+// File api/config.local.php di-ignore Git agar password database tidak ikut ter-push.
+
+define('DB_HOST', 'sqlXXX.infinityfree.com');
+define('DB_PORT', '3306');
+define('DB_NAME', 'if0_XXXXXXXX_portofolio');
+define('DB_USER', 'if0_XXXXXXXX');
+define('DB_PASS', 'PASSWORD_DATABASE_ANDA');
