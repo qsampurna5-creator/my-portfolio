@@ -550,18 +550,45 @@ body {
   gap: 10px;
 }
 .skill-icon-badge {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: rgba(124, 107, 246, 0.18);
-  color: #c4b5fd;
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 800;
-  font-size: 12px;
-  text-transform: uppercase;
   flex-shrink: 0;
+}
+
+.skill-icon-badge svg {
+  width: 30px;
+  height: 30px;
+  display: block;
+}
+
+.icon-select-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon-preview-box {
+  width: 44px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(8, 10, 22, 0.85);
+  border: 1px solid rgba(124, 107, 246, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icon-preview-box svg {
+  width: 28px;
+  height: 28px;
+  display: block;
 }
 
 .empty-state {

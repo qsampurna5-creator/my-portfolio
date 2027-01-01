@@ -382,6 +382,25 @@
   });
 
   /* ==================== Skills CRUD ==================== */
+  const ICON_KEYWORDS = [
+    ['html', 'html5'], ['css', 'css3'], ['tailwind', 'tailwind'], ['bootstrap', 'bootstrap'],
+    ['typescript', 'typescript'], ['javascript', 'javascript'], ['js', 'javascript'],
+    ['next', 'nextjs'], ['react', 'react'], ['laravel', 'laravel'], ['mysql', 'mysql'],
+    ['sql', 'mysql'], ['php', 'php'], ['node', 'nodejs'], ['python', 'python'],
+    ['kotlin', 'kotlin'], ['android', 'android'], ['flutter', 'flutter'],
+    ['wordpress', 'wordpress'], ['figma', 'figma'], ['git', 'git']
+  ];
+
+  function getSkillIconSvg(key) {
+    const map = window.SKILL_ICONS || {};
+    return map[key] || map.code || '';
+  }
+
+  function updateSkillIconPreview() {
+    const box = $('skillIconPreview');
+    if (box) box.innerHTML = getSkillIconSvg($('skillIcon').value);
+  }
+
   function openSkillForm(skill = null) {
     $('skillForm').classList.remove('hidden');
     $('skillFormTitle').textContent = skill ? 'Edit Skill' : 'Tambah Skill Baru';
@@ -390,7 +409,21 @@
     $('skillIcon').value = skill ? skill.icon_key : 'code';
     $('skillLevel').value = skill ? (skill.level || '') : '';
     $('skillSort').value = skill ? (skill.sort_order ?? 0) : 0;
+    updateSkillIconPreview();
   }
+
+  $('skillIcon').addEventListener('change', updateSkillIconPreview);
+  $('skillName').addEventListener('input', (e) => {
+    if ($('skillId').value) return; // jangan timpa saat edit
+    const val = e.target.value.toLowerCase();
+    for (const [kw, key] of ICON_KEYWORDS) {
+      if (val.includes(kw)) {
+        $('skillIcon').value = key;
+        updateSkillIconPreview();
+        return;
+      }
+    }
+  });
 
   $('newSkillBtn').addEventListener('click', () => openSkillForm(null));
   $('cancelSkillBtn').addEventListener('click', () => $('skillForm').classList.add('hidden'));
@@ -429,7 +462,7 @@
         (s) => `
         <div class="skill-admin-card">
           <div class="skill-admin-top">
-            <div class="skill-icon-badge">${esc((s.name || 'S').slice(0, 2))}</div>
+            <div class="skill-icon-badge">${getSkillIconSvg(s.icon_key)}</div>
             <div>
               <strong>${esc(s.name)}</strong>
               <div class="muted" style="font-size:11.5px;">${esc(s.level || s.icon_key)}</div>

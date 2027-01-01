@@ -310,31 +310,34 @@
               <span>Nama Skill *</span>
               <input type="text" id="skillName" required placeholder="Mis. PHP / MySQL / Kotlin" />
             </label>
-            <label class="field">
+            <div class="field">
               <span>Ikon Preset</span>
-              <select id="skillIcon">
-                <option value="html5">HTML5</option>
-                <option value="css3">CSS3</option>
-                <option value="javascript">JavaScript</option>
-                <option value="typescript">TypeScript</option>
-                <option value="react">React</option>
-                <option value="nextjs">Next.js</option>
-                <option value="tailwind">Tailwind CSS</option>
-                <option value="php">PHP</option>
-                <option value="mysql">MySQL</option>
-                <option value="laravel">Laravel</option>
-                <option value="nodejs">Node.js</option>
-                <option value="python">Python</option>
-                <option value="kotlin">Kotlin</option>
-                <option value="android">Android</option>
-                <option value="flutter">Flutter</option>
-                <option value="bootstrap">Bootstrap</option>
-                <option value="git">Git</option>
-                <option value="figma">Figma</option>
-                <option value="wordpress">WordPress</option>
-                <option value="code">Code (Umum)</option>
-              </select>
-            </label>
+              <div class="icon-select-row">
+                <div class="icon-preview-box" id="skillIconPreview" aria-hidden="true"></div>
+                <select id="skillIcon" class="flex-1">
+                  <option value="html5">HTML5</option>
+                  <option value="css3">CSS3</option>
+                  <option value="javascript">JavaScript</option>
+                  <option value="typescript">TypeScript</option>
+                  <option value="react">React</option>
+                  <option value="nextjs">Next.js</option>
+                  <option value="tailwind">Tailwind CSS</option>
+                  <option value="php">PHP</option>
+                  <option value="mysql">MySQL</option>
+                  <option value="laravel">Laravel</option>
+                  <option value="nodejs">Node.js</option>
+                  <option value="python">Python</option>
+                  <option value="kotlin">Kotlin</option>
+                  <option value="android">Android</option>
+                  <option value="flutter">Flutter</option>
+                  <option value="bootstrap">Bootstrap</option>
+                  <option value="git">Git</option>
+                  <option value="figma">Figma</option>
+                  <option value="wordpress">WordPress</option>
+                  <option value="code">Code (Umum)</option>
+                </select>
+              </div>
+            </div>
           </div>
 
           <div class="grid-2">
@@ -457,6 +460,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="skill-icons.js"></script>
   <script src="admin.js"></script>
 </body>
 </html>
