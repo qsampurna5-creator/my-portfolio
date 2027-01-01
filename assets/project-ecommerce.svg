@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">
+  <defs>
+    <linearGradient id="ecomHero" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff1f2"/>
+      <stop offset="45%" stop-color="#ede9fe"/>
+      <stop offset="100%" stop-color="#fed7aa"/>
+    </linearGradient>
+    <linearGradient id="btnGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#fb7185"/>
+    </linearGradient>
+    <linearGradient id="prod1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#fdba74"/>
+    </linearGradient>
+    <linearGradient id="prod2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c4b5fd"/>
+      <stop offset="100%" stop-color="#93c5fd"/>
+    </linearGradient>
+    <linearGradient id="prod3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fecdd3"/>
+      <stop offset="100%" stop-color="#fbcfe8"/>
+    </linearGradient>
+    <linearGradient id="prod4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a7f3d0"/>
+      <stop offset="100%" stop-color="#99f6e4"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="#f8fafc"/>
+  <!-- Top Nav -->
+  <rect width="640" height="50" fill="#ffffff"/>
+  <line x1="0" y1="50" x2="640" y2="50" stroke="#e2e8f0"/>
+  <circle cx="52" cy="25" r="10" fill="url(#btnGrad)"/>
+  <rect x="70" y="21" width="64" height="8" rx="4" fill="#1e293b"/>
+  <rect x="230" y="22" width="36" height="6" rx="3" fill="#64748b"/>
+  <rect x="282" y="22" width="44" height="6" rx="3" fill="#64748b"/>
+  <rect x="342" y="22" width="38" height="6" rx="3" fill="#64748b"/>
+  <rect x="396" y="22" width="42" height="6" rx="3" fill="#64748b"/>
+  <rect x="518" y="14" width="82" height="22" rx="11" fill="#1e293b"/>
+  <rect x="536" y="22" width="46" height="6" rx="3" fill="#ffffff"/>
+
+  <!-- Hero Banner -->
+  <rect x="32" y="68" width="576" height="172" rx="16" fill="url(#ecomHero)"/>
+  <rect x="64" y="96" width="86" height="18" rx="9" fill="#ffffff"/>
+  <rect x="78" y="102" width="58" height="6" rx="3" fill="#f97316"/>
+  <text x="64" y="148" font-family="Arial, sans-serif" font-size="26" font-weight="bold" fill="#0f172a">Modern Style</text>
+  <text x="64" y="176" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#6366f1">New Season 2027</text>
+  <rect x="64" y="192" width="110" height="28" rx="14" fill="url(#btnGrad)"/>
+  <rect x="84" y="203" width="70" height="6" rx="3" fill="#ffffff"/>
+
+  <!-- Right Product Showcase Card in Hero -->
+  <rect x="390" y="88" width="186" height="132" rx="14" fill="#ffffff" opacity="0.92"/>
+  <circle cx="483" cy="142" r="38" fill="#fed7aa" opacity="0.6"/>
+  <!-- Stylized Sneaker/Bag graphic -->
+  <rect x="444" y="126" width="78" height="44" rx="16" fill="#6366f1"/>
+  <path d="M448 156c18 14 52 14 70 0" stroke="#ffffff" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <rect x="424" y="188" width="66" height="7" rx="3.5" fill="#1e293b"/>
+  <rect x="518" y="186" width="38" height="11" rx="5.5" fill="#f97316"/>
+
+  <!-- Product Grid -->
+  <rect x="32" y="256" width="110" height="9" rx="4.5" fill="#1e293b"/>
+  <rect x="32" y="276" width="132" height="106" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <rect x="40" y="284" width="116" height="64" rx="8" fill="url(#prod1)"/>
+  <rect x="42" y="356" width="68" height="6" rx="3" fill="#1e293b"/>
+  <rect x="42" y="366" width="36" height="6" rx="3" fill="#f97316"/>
+
+  <rect x="180" y="276" width="132" height="106" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <rect x="188" y="284" width="116" height="64" rx="8" fill="url(#prod2)"/>
+  <rect x="190" y="356" width="76" height="6" rx="3" fill="#1e293b"/>
+  <rect x="190" y="366" width="38" height="6" rx="3" fill="#6366f1"/>
+
+  <rect x="328" y="276" width="132" height="106" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <rect x="336" y="284" width="116" height="64" rx="8" fill="url(#prod3)"/>
+  <rect x="338" y="356" width="64" height="6" rx="3" fill="#1e293b"/>
+  <rect x="338" y="366" width="34" height="6" rx="3" fill="#ec4899"/>
+
+  <rect x="476" y="276" width="132" height="106" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <rect x="484" y="284" width="116" height="64" rx="8" fill="url(#prod4)"/>
+  <rect x="486" y="356" width="72" height="6" rx="3" fill="#1e293b"/>
+  <rect x="486" y="366" width="38" height="6" rx="3" fill="#10b981"/>
+</svg>
