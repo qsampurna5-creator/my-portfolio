@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Portfolio Agung Wibisono</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Server unavailable banner (shown if opened on static host or file://) -->
+  <div class="screen-center hidden" id="noBackendScreen">
+    <div class="auth-card">
+      <div class="brand-row">
+        <span class="brand-dot"></span>
+        <span>Admin Panel</span>
+      </div>
+      <h1>Backend PHP + MySQL Belum Aktif</h1>
+      <p class="muted">
+        Halaman admin ini memerlukan server <strong>PHP &amp; MySQL</strong> (seperti <strong>XAMPP</strong> atau hosting PHP/MySQL).
+      </p>
+      <div class="info-box">
+        <p><strong>Di komputer lokal (XAMPP):</strong></p>
+        <p>Pastikan Apache &amp; MySQL menyala, lalu buka:</p>
+        <code>http://localhost/portofolio/admin.html</code>
+      </div>
+      <div class="auth-actions">
+        <a href="index.html" class="btn btn-outline">Kembali ke Portofolio</a>
+        <button type="button" class="btn btn-primary" id="retryBackendBtn">Coba Lagi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Screen -->
+  <div class="screen-center hidden" id="loginScreen">
+    <form class="auth-card" id="loginForm" novalidate>
+      <div class="brand-row">
+        <span class="brand-dot"></span>
+        <span>Portfolio CMS</span>
+      </div>
+      <h1>Login Admin</h1>
+      <p class="muted">Masuk untuk mengelola proyek, profil, skill, testimoni, dan CV secara real-time di database MySQL.</p>
+
+      <div class="alert hidden" id="loginError"></div>
+
+      <label class="field">
+        <span>Email Admin</span>
+        <input type="email" id="loginEmail" autocomplete="username" placeholder="email@domain.com" required />
+      </label>
+
+      <label class="field">
+        <span>Password</span>
+        <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Masukkan password" required />
+      </label>
+
+      <button type="submit" class="btn btn-primary btn-full" id="loginSubmitBtn">Masuk ke Dashboard</button>
+      <a href="index.html" class="back-link">← Kembali ke Portofolio</a>
+    </form>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div class="admin-layout hidden" id="dashboardScreen">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-dot"></span>
+        <div>
+          <strong>AW Admin</strong>
+          <span>MySQL Real-Time</span>
+        </div>
+      </div>
+
+      <nav class="side-nav" id="sideNav">
+        <button type="button" class="nav-item active" data-tab="projects">Proyek <span class="badge" id="countProjects">0</span></button>
+        <button type="button" class="nav-item" data-tab="profile">Profil &amp; About</button>
+        <button type="button" class="nav-item" data-tab="skills">Skills <span class="badge" id="countSkills">0</span></button>
+        <button type="button" class="nav-item" data-tab="testimonials">Testimoni <span class="badge" id="countTestimonials">0</span></button>
+        <button type="button" class="nav-item" data-tab="account">Akun Admin</button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="user-chip">
+          <strong id="adminUserName">Admin</strong>
+          <span id="adminUserEmail">-</span>
+        </div>
+        <a href="index.html" target="_blank" rel="noopener" class="btn btn-outline btn-full btn-sm">Lihat Website ↗</a>
+        <button type="button" class="btn btn-danger-ghost btn-full btn-sm" id="logoutBtn">Logout</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <!-- PROJECTS TAB -->
+      <section class="tab-panel active" id="tab-projects">
+        <div class="panel-head">
+          <div>
+            <h2>Kelola Proyek</h2>
+            <p class="muted">Tambahkan, ubah, upload gambar, dan atur proyek unggulan yang tampil di portofolio.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="newProjectBtn">+ Tambah Proyek</button>
+        </div>
+
+        <form class="card form-card hidden" id="projectForm">
+          <div class="card-head">
+            <h3 id="projectFormTitle">Tambah Proyek Baru</h3>
+            <button type="button" class="btn btn-outline btn-sm" id="cancelProjectBtn">Batal</button>
+          </div>
+          <input type="hidden" id="projId" />
+
+          <div class="grid-2">
+            <label class="field">
+              <span>Judul Proyek *</span>
+              <input type="text" id="projTitle" required placeholder="Mis. Aplikasi Kasir Mobile" />
+            </label>
+            <label class="field">
+              <span>Kategori *</span>
+              <input type="text" id="projCategory" required placeholder="Web App / E-Commerce / Mobile / Website" value="Web App" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Deskripsi *</span>
+            <textarea id="projDesc" rows="3" required placeholder="Jelaskan fitur utama, masalah yang diselesaikan, dan hasilnya..."></textarea>
+          </label>
+
+          <div class="grid-2">
+            <label class="field">
+              <span>Tags Teknologi (pisahkan koma)</span>
+              <input type="text" id="projTags" placeholder="PHP, MySQL, JavaScript, Bootstrap" />
+            </label>
+            <label class="field">
+              <span>Urutan Tampil (kecil = lebih atas)</span>
+              <input type="number" id="projSort" value="0" />
+            </label>
+          </div>
+
+          <div class="grid-2">
+            <label class="field">
+              <span>Link Live Demo (opsional)</span>
+              <input type="url" id="projDemo" placeholder="https://contoh-demo.com" />
+            </label>
+            <label class="field">
+              <span>Link GitHub Repo (opsional)</span>
+              <input type="url" id="projGithub" placeholder="https://github.com/username/repo" />
+            </label>
+          </div>
+
+          <div class="upload-row">
+            <label class="field flex-1">
+              <span>URL / Path Gambar Thumbnail</span>
+              <input type="text" id="projImage" placeholder="assets/project-portfolio.svg" />
+            </label>
+            <label class="btn btn-outline upload-btn">
+              Upload Gambar
+              <input type="file" id="projImageFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+            </label>
+          </div>
+          <div class="thumb-preview-wrap hidden" id="projPreviewWrap">
+            <img id="projPreviewImg" src="" alt="Preview" />
+          </div>
+
+          <label class="check-row">
+            <input type="checkbox" id="projFeatured" checked />
+            <span>Tampilkan sebagai proyek unggulan (Featured) di halaman utama</span>
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="saveProjectBtn">Simpan Proyek</button>
+          </div>
+        </form>
+
+        <div class="items-grid" id="projectsList"></div>
+      </section>
+
+      <!-- PROFILE TAB -->
+      <section class="tab-panel" id="tab-profile">
+        <div class="panel-head">
+          <div>
+            <h2>Profil, About Me &amp; Kontak</h2>
+            <p class="muted">Perubahan di sini langsung memperbarui Hero, About Me, tombol Download CV, dan bagian Kontak.</p>
+          </div>
+        </div>
+
+        <form class="card form-card" id="profileForm">
+          <div class="grid-2">
+            <label class="field">
+              <span>Nama Lengkap *</span>
+              <input type="text" id="profFullName" required />
+            </label>
+            <label class="field">
+              <span>Role / Profesi *</span>
+              <input type="text" id="profRole" required />
+            </label>
+          </div>
+
+          <div class="grid-2">
+            <label class="field">
+              <span>Teks Badge Hero</span>
+              <input type="text" id="profBadge" placeholder="Hello, I'm" />
+            </label>
+            <label class="field">
+              <span>Pengalaman</span>
+              <input type="text" id="profExp" placeholder="Fresh Graduate / 2+ Years Experience" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Deskripsi Singkat Hero</span>
+            <textarea id="profHeroDesc" rows="2"></textarea>
+          </label>
+
+          <label class="field">
+            <span>Judul About Me</span>
+            <input type="text" id="profAboutTitle" />
+          </label>
+
+          <label class="field">
+            <span>Deskripsi About Me</span>
+            <textarea id="profAboutText" rows="3"></textarea>
+          </label>
+
+          <div class="grid-2">
+            <label class="field">
+              <span>Domisili / Lokasi</span>
+              <input type="text" id="profLocation" placeholder="Pasuruan, Indonesia" />
+            </label>
+            <label class="field">
+              <span>Email Kontak *</span>
+              <input type="email" id="profEmail" required />
+            </label>
+          </div>
+
+          <div class="grid-2">
+            <label class="field">
+              <span>Nomor WhatsApp</span>
+              <input type="text" id="profWhatsapp" placeholder="085706072663" />
+            </label>
+            <label class="field">
+              <span>Link GitHub</span>
+              <input type="url" id="profGithub" placeholder="https://github.com/..." />
+            </label>
+          </div>
+
+          <div class="grid-3">
+            <label class="field">
+              <span>Link LinkedIn</span>
+              <input type="url" id="profLinkedin" placeholder="https://linkedin.com/in/..." />
+            </label>
+            <label class="field">
+              <span>Link Instagram</span>
+              <input type="url" id="profInstagram" placeholder="https://instagram.com/..." />
+            </label>
+            <label class="field">
+              <span>Link YouTube</span>
+              <input type="url" id="profYoutube" placeholder="https://youtube.com/..." />
+            </label>
+          </div>
+
+          <div class="upload-row">
+            <label class="field flex-1">
+              <span>Foto Hero</span>
+              <input type="text" id="profHeroImage" />
+            </label>
+            <label class="btn btn-outline upload-btn">
+              Upload Foto
+              <input type="file" id="profHeroFile" accept="image/png,image/jpeg,image/webp" hidden />
+            </label>
+          </div>
+
+          <div class="upload-row">
+            <label class="field flex-1">
+              <span>File CV (PDF)</span>
+              <input type="text" id="profCvUrl" />
+            </label>
+            <label class="btn btn-outline upload-btn">
+              Upload CV PDF
+              <input type="file" id="profCvFile" accept="application/pdf" hidden />
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Simpan Profil</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- SKILLS TAB -->
+      <section class="tab-panel" id="tab-skills">
+        <div class="panel-head">
+          <div>
+            <h2>Kelola Skills</h2>
+            <p class="muted">Tambah teknologi yang Anda kuasai beserta ikon dan tingkat keahlian.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="newSkillBtn">+ Tambah Skill</button>
+        </div>
+
+        <form class="card form-card hidden" id="skillForm">
+          <div class="card-head">
+            <h3 id="skillFormTitle">Tambah Skill Baru</h3>
+            <button type="button" class="btn btn-outline btn-sm" id="cancelSkillBtn">Batal</button>
+          </div>
+          <input type="hidden" id="skillId" />
+
+          <div class="grid-2">
+            <label class="field">
+              <span>Nama Skill *</span>
+              <input type="text" id="skillName" required placeholder="Mis. PHP / MySQL / Kotlin" />
+            </label>
+            <label class="field">
+              <span>Ikon Preset</span>
+              <select id="skillIcon">
+                <option value="html5">HTML5</option>
+                <option value="css3">CSS3</option>
+                <option value="javascript">JavaScript</option>
+                <option value="typescript">TypeScript</option>
+                <option value="react">React</option>
+                <option value="nextjs">Next.js</option>
+                <option value="tailwind">Tailwind CSS</option>
+                <option value="php">PHP</option>
+                <option value="mysql">MySQL</option>
+                <option value="laravel">Laravel</option>
+                <option value="nodejs">Node.js</option>
+                <option value="python">Python</option>
+                <option value="kotlin">Kotlin</option>
+                <option value="android">Android</option>
+                <option value="flutter">Flutter</option>
+                <option value="bootstrap">Bootstrap</option>
+                <option value="git">Git</option>
+                <option value="figma">Figma</option>
+                <option value="wordpress">WordPress</option>
+                <option value="code">Code (Umum)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="grid-2">
+            <label class="field">
+              <span>Level / Keterangan (opsional)</span>
+              <input type="text" id="skillLevel" placeholder="Mis. Intermediate / Mahir / 85%" />
+            </label>
+            <label class="field">
+              <span>Urutan Tampil</span>
+              <input type="number" id="skillSort" value="0" />
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Simpan Skill</button>
+          </div>
+        </form>
+
+        <div class="skills-admin-grid" id="skillsList"></div>
+      </section>
+
+      <!-- TESTIMONIALS TAB -->
+      <section class="tab-panel" id="tab-testimonials">
+        <div class="panel-head">
+          <div>
+            <h2>Kelola Testimoni</h2>
+            <p class="muted">Tambah atau perbarui ulasan klien dan rekan kerja.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="newTestiBtn">+ Tambah Testimoni</button>
+        </div>
+
+        <form class="card form-card hidden" id="testiForm">
+          <div class="card-head">
+            <h3 id="testiFormTitle">Tambah Testimoni Baru</h3>
+            <button type="button" class="btn btn-outline btn-sm" id="cancelTestiBtn">Batal</button>
+          </div>
+          <input type="hidden" id="testiId" />
+
+          <div class="grid-2">
+            <label class="field">
+              <span>Nama Klien *</span>
+              <input type="text" id="testiName" required placeholder="Mis. Budi Pratama" />
+            </label>
+            <label class="field">
+              <span>Jabatan / Perusahaan</span>
+              <input type="text" id="testiRole" placeholder="Mis. Manager, PT Maju Jaya" />
+            </label>
+          </div>
+
+          <div class="grid-3">
+            <label class="field">
+              <span>Inisial (otomatis jika kosong)</span>
+              <input type="text" id="testiInitials" maxlength="4" placeholder="BP" />
+            </label>
+            <label class="field">
+              <span>Warna Avatar</span>
+              <select id="testiAvatar">
+                <option value="default">Indigo-Blue</option>
+                <option value="cyan">Cyan</option>
+                <option value="violet">Violet</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Rating (1–5)</span>
+              <input type="number" id="testiRating" min="1" max="5" value="5" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Kutipan Testimoni *</span>
+            <textarea id="testiQuote" rows="3" required placeholder="Tulis ulasan klien..."></textarea>
+          </label>
+
+          <label class="field" style="max-width: 180px;">
+            <span>Urutan Tampil</span>
+            <input type="number" id="testiSort" value="0" />
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Simpan Testimoni</button>
+          </div>
+        </form>
+
+        <div class="items-grid" id="testimonialsList"></div>
+      </section>
+
+      <!-- ACCOUNT TAB -->
+      <section class="tab-panel" id="tab-account">
+        <div class="panel-head">
+          <div>
+            <h2>Pengaturan Akun Admin</h2>
+            <p class="muted">Ubah email login atau password admin Anda untuk keamanan.</p>
+          </div>
+        </div>
+
+        <form class="card form-card" id="accountForm" style="max-width: 520px;">
+          <label class="field">
+            <span>Nama Admin</span>
+            <input type="text" id="accName" required />
+          </label>
+          <label class="field">
+            <span>Email Login</span>
+            <input type="email" id="accEmail" required />
+          </label>
+          <label class="field">
+            <span>Password Baru (kosongkan jika tidak ingin ganti)</span>
+            <input type="password" id="accNewPass" minlength="8" placeholder="Minimal 8 karakter" />
+          </label>
+          <label class="field">
+            <span>Password Saat Ini (wajib untuk konfirmasi) *</span>
+            <input type="password" id="accCurrentPass" required placeholder="Masukkan password lama" />
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Perbarui Akun</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

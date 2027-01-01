@@ -1,0 +1,75 @@
+-- Portfolio CMS Database Schema (MySQL / MariaDB)
+-- Import via phpMyAdmin or run api/install.php
+
+CREATE DATABASE IF NOT EXISTS `portofolio_db`
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE `portofolio_db`;
+
+CREATE TABLE IF NOT EXISTS `users` (
+  `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  `email` VARCHAR(190) NOT NULL UNIQUE,
+  `password_hash` VARCHAR(255) NOT NULL,
+  `name` VARCHAR(120) NOT NULL DEFAULT 'Admin',
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `profile` (
+  `id` TINYINT UNSIGNED PRIMARY KEY,
+  `full_name` VARCHAR(120) NOT NULL,
+  `role` VARCHAR(120) NOT NULL,
+  `hero_badge` VARCHAR(80) NOT NULL DEFAULT 'Hello, I''m',
+  `hero_desc` TEXT NOT NULL,
+  `hero_image` VARCHAR(255) NOT NULL DEFAULT 'assets/hero-portrait.png',
+  `about_title` VARCHAR(180) NOT NULL,
+  `about_text` TEXT NOT NULL,
+  `about_image` VARCHAR(255) NOT NULL DEFAULT 'assets/workspace.jpg',
+  `location` VARCHAR(120) NOT NULL,
+  `experience` VARCHAR(120) NOT NULL,
+  `email` VARCHAR(190) NOT NULL,
+  `whatsapp` VARCHAR(40) NOT NULL DEFAULT '',
+  `github_url` VARCHAR(255) NOT NULL DEFAULT '',
+  `linkedin_url` VARCHAR(255) NOT NULL DEFAULT '',
+  `instagram_url` VARCHAR(255) NOT NULL DEFAULT '',
+  `youtube_url` VARCHAR(255) NOT NULL DEFAULT '',
+  `cv_url` VARCHAR(255) NOT NULL DEFAULT 'assets/CV-Agung-Wibisono.pdf',
+  `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `skills` (
+  `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  `name` VARCHAR(80) NOT NULL,
+  `icon_key` VARCHAR(40) NOT NULL DEFAULT 'code',
+  `level` VARCHAR(40) NOT NULL DEFAULT '',
+  `sort_order` INT NOT NULL DEFAULT 0,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `projects` (
+  `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  `title` VARCHAR(160) NOT NULL,
+  `category` VARCHAR(60) NOT NULL,
+  `description` TEXT NOT NULL,
+  `image_url` VARCHAR(255) NOT NULL,
+  `tags` VARCHAR(255) NOT NULL DEFAULT '',
+  `demo_url` VARCHAR(255) NOT NULL DEFAULT '',
+  `github_url` VARCHAR(255) NOT NULL DEFAULT '',
+  `is_featured` TINYINT(1) NOT NULL DEFAULT 1,
+  `sort_order` INT NOT NULL DEFAULT 0,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `testimonials` (
+  `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  `client_name` VARCHAR(120) NOT NULL,
+  `client_role` VARCHAR(160) NOT NULL,
+  `initials` VARCHAR(4) NOT NULL,
+  `avatar_style` VARCHAR(30) NOT NULL DEFAULT 'default',
+  `rating` TINYINT UNSIGNED NOT NULL DEFAULT 5,
+  `quote` TEXT NOT NULL,
+  `sort_order` INT NOT NULL DEFAULT 0,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
