@@ -210,7 +210,7 @@ document.addEventListener('keydown', (e) => {
 
 /* ==================== Download CV ==================== */
 downloadCvBtn.addEventListener('click', () => {
-  const cvContent = `SAMPURNA Q
+  const cvContent = `AGUNG WIBISONO
 Web Developer | Jakarta, Indonesia
 Email: ujangggg27@gmail.com
 WhatsApp: 085706072663
@@ -237,12 +237,12 @@ PROYEK UNGGULAN
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'CV-Sampurna-Q.txt';
+  a.download = 'CV-Agung-Wibisono.txt';
   document.body.appendChild(a);
   a.click();
   a.remove();
   URL.revokeObjectURL(url);
-  showToast('CV-Sampurna-Q.txt berhasil diunduh.');
+  showToast('CV-Agung-Wibisono.txt berhasil diunduh.');
 });
 
 /* ==================== Contact Form ==================== */
@@ -265,7 +265,7 @@ contactForm.addEventListener('submit', (e) => {
   }
 
   const mailSubject = encodeURIComponent(`[Portfolio] ${subject}`);
-  const mailBody = encodeURIComponent(`Halo Sampurna Q,\n\nNama: ${name}\nEmail: ${email}\n\n${message}`);
+  const mailBody = encodeURIComponent(`Halo Agung Wibisono,\n\nNama: ${name}\nEmail: ${email}\n\n${message}`);
   window.location.href = `mailto:ujangggg27@gmail.com?subject=${mailSubject}&body=${mailBody}`;
 
   contactForm.reset();
