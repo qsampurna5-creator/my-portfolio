@@ -31,11 +31,11 @@ try {
 
     if ($action === 'login' && $method === 'POST') {
         $body = readJsonBody();
-        $email = strtolower(trim((string) ($body['email'] ?? '')));
+        $identifier = strtolower(trim((string) ($body['email'] ?? '')));
         $password = (string) ($body['password'] ?? '');
 
-        if ($email === '' || $password === '') {
-            jsonResponse(['ok' => false, 'error' => 'Email dan password wajib diisi.'], 400);
+        if ($identifier === '' || $password === '') {
+            jsonResponse(['ok' => false, 'error' => 'Email/username dan password wajib diisi.'], 400);
         }
 
         // Basic session-based brute-force delay
@@ -46,8 +46,8 @@ try {
         }
 
         $pdo = getPdo(true);
-        $stmt = $pdo->prepare('SELECT `id`, `email`, `password_hash`, `name` FROM `users` WHERE LOWER(`email`) = ? LIMIT 1');
-        $stmt->execute([$email]);
+        $stmt = $pdo->prepare('SELECT `id`, `email`, `password_hash`, `name` FROM `users` WHERE LOWER(`email`) = ? OR LOWER(`name`) = ? LIMIT 1');
+        $stmt->execute([$identifier, $identifier]);
         $user = $stmt->fetch();
 
         if (!$user || !password_verify($password, (string) $user['password_hash'])) {
