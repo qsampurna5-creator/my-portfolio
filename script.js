@@ -210,39 +210,13 @@ document.addEventListener('keydown', (e) => {
 
 /* ==================== Download CV ==================== */
 downloadCvBtn.addEventListener('click', () => {
-  const cvContent = `AGUNG WIBISONO
-Web Developer | Jakarta, Indonesia
-Email: ujangggg27@gmail.com
-WhatsApp: 085706072663
-Experience: 2+ Years
-
-RINGKASAN
-Saya adalah seorang pengembang web yang bersemangat dalam mempelajari teknologi baru, membangun solusi digital yang inovatif, dan terus berkembang di dunia teknologi.
-
-PENDIDIKAN
-Bachelor of Computer Science
-Universitas Teknologi Indonesia
-
-KEAHLIAN TEKNIS
-- HTML5, CSS3, JavaScript
-- React, Next.js, Tailwind CSS
-- Responsive Web Design & Performance Optimization
-
-PROYEK UNGGULAN
-1. Business Dashboard Web App (React, Next.js, Tailwind CSS)
-2. E-Commerce Website (Next.js, Tailwind CSS, Stripe)
-3. Portfolio Website (HTML5, CSS3, JavaScript)
-`;
-  const blob = new Blob([cvContent], { type: 'text/plain;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = url;
-  a.download = 'CV-Agung-Wibisono.txt';
+  a.href = 'assets/CV-Agung-Wibisono.pdf';
+  a.download = 'CV-Agung-Wibisono.pdf';
   document.body.appendChild(a);
   a.click();
   a.remove();
-  URL.revokeObjectURL(url);
-  showToast('CV-Agung-Wibisono.txt berhasil diunduh.');
+  showToast('CV-Agung-Wibisono.pdf berhasil diunduh.');
 });
 
 /* ==================== Contact Form ==================== */
