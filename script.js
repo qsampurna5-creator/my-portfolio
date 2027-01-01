@@ -212,7 +212,8 @@ document.addEventListener('keydown', (e) => {
 downloadCvBtn.addEventListener('click', () => {
   const cvContent = `SAMPURNA Q
 Web Developer | Jakarta, Indonesia
-Email: sampurna.q@email.com
+Email: ujangggg27@gmail.com
+WhatsApp: 085706072663
 Experience: 2+ Years
 
 RINGKASAN
@@ -263,8 +264,12 @@ contactForm.addEventListener('submit', (e) => {
     return;
   }
 
+  const mailSubject = encodeURIComponent(`[Portfolio] ${subject}`);
+  const mailBody = encodeURIComponent(`Halo Sampurna Q,\n\nNama: ${name}\nEmail: ${email}\n\n${message}`);
+  window.location.href = `mailto:ujangggg27@gmail.com?subject=${mailSubject}&body=${mailBody}`;
+
   contactForm.reset();
-  showToast(`Terima kasih, ${name}! Pesan Anda telah terkirim.`);
+  showToast('Membuka aplikasi email untuk mengirim pesan ke ujangggg27@gmail.com.');
 });
 
 /* ==================== Scroll Reveal ==================== */
