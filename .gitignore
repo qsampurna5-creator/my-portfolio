@@ -2,3 +2,4 @@
 api/config.local.php
 uploads/*
 !uploads/.htaccess
+deploy/
